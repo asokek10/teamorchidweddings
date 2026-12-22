@@ -2,10 +2,10 @@
   'use strict';
 
   /* ---------- Settings ---------- */
-  // Add the business number (country code first, digits only, e.g. '91XXXXXXXXXX')
-  // and enquiries will open in WhatsApp already filled in. While it is empty, the
+  // Business number: country code first, digits only. With a number here,
+  // enquiries open in WhatsApp already filled in. If it is left empty, the
   // enquiry is copied for the visitor to paste into the chat.
-  const WHATSAPP_NUMBER = '';
+  const WHATSAPP_NUMBER = '919847431356';
   const WHATSAPP_LINK = 'https://wa.me/message/AGLQ6L5I7UDQE1';
 
   const $ = (id) => document.getElementById(id);
