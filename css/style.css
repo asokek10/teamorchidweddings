@@ -94,6 +94,9 @@ h3 { font-size: 1.45rem; }
 .site-nav a { font-weight: 500; text-decoration: none; }
 .site-nav a:not(.button) { padding-block: 10px; border-bottom: 2px solid transparent; transition: border-color .2s; }
 .site-nav a:not(.button):hover, .site-nav a[aria-current]:not(.button) { border-color: currentColor; }
+.site-nav__social { display: flex; gap: 2px; margin-inline: -10px; }
+.site-nav .site-nav__social a[target] { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; transition: background-color .2s; }
+.site-nav .site-nav__social a[target]:hover { background: rgb(255 255 255 / .16); }
 
 .nav-toggle { display: none; width: 44px; height: 44px; padding: 0 9px; border: 0; background: none; color: inherit; cursor: pointer; }
 .nav-toggle span { display: block; height: 2px; margin-block: 7px; background: currentColor; transition: transform .25s; }
@@ -354,6 +357,7 @@ h3 { font-size: 1.45rem; }
   .is-open .site-nav { visibility: visible; opacity: 1; }
   .site-nav a:not(.button) { padding-block: 14px; font-size: 1.2rem; }
   .site-nav .button { margin-top: 14px; text-align: center; }
+  .site-nav__social { justify-content: center; gap: 12px; margin: 14px 0 0; }
 
   .process, .words, .contact, .location, .offer, .offer:nth-child(even), .story, .venues, .extras { grid-template-columns: minmax(0, 1fr); }
 }
