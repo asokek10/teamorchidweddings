@@ -79,7 +79,7 @@
     const lightboxImage = $('lightbox-image');
     let currentItem = null;
 
-    // The home page shows a few photos without filters.
+    // Album pages have no filters.
     if (filters) filters.addEventListener('click', (event) => {
       const button = event.target.closest('button');
       if (!button) return;
@@ -90,16 +90,23 @@
       });
     });
 
+    const shownItems = () => galleryItems.filter((item) => !item.hidden);
+
     const showPhoto = (item) => {
       currentItem = item;
       const link = item.querySelector('a');
       lightboxImage.src = link.href;
       lightboxImage.alt = item.querySelector('img').alt;
       $('lightbox-caption').textContent = link.dataset.caption;
+      const shown = shownItems();
+      const index = shown.indexOf(item);
+      $('lightbox-count').textContent = `${index + 1} of ${shown.length}`;
+      // Fetch the next photo early so it appears at once.
+      new Image().src = shown[(index + 1) % shown.length].querySelector('a').href;
     };
     // Steps through the photos the current filter shows, wrapping at either end.
     const stepPhoto = (direction) => {
-      const shown = galleryItems.filter((item) => !item.hidden);
+      const shown = shownItems();
       showPhoto(shown[(shown.indexOf(currentItem) + direction + shown.length) % shown.length]);
     };
 
@@ -116,6 +123,18 @@
     $('lightbox-close').addEventListener('click', () => lightbox.close());
     lightbox.addEventListener('click', (event) => {
       if (event.target === lightbox) lightbox.close();
+    });
+    // Swipe left or right on touch screens; ignore pinches and vertical movement.
+    let touchStart = null;
+    lightbox.addEventListener('touchstart', (event) => {
+      touchStart = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', (event) => {
+      if (!touchStart) return;
+      const moveX = event.changedTouches[0].clientX - touchStart.clientX;
+      const moveY = event.changedTouches[0].clientY - touchStart.clientY;
+      touchStart = null;
+      if (Math.abs(moveX) > 50 && Math.abs(moveX) > Math.abs(moveY) * 1.5) stepPhoto(moveX < 0 ? 1 : -1);
     });
     lightbox.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowLeft') stepPhoto(-1);
