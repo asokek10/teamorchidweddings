@@ -171,6 +171,7 @@ h3 { font-size: 1.45rem; }
 .section--plum .rail small { color: var(--blush); }
 .section--blush .rail { scrollbar-color: var(--plum) transparent; }
 .rail small { display: block; margin-top: 4px; font-size: 1rem; line-height: 1.4; }
+.rail .rail__plays, .plays { font-weight: 600; }
 
 .rail-controls { display: flex; gap: 10px; }
 .rail-controls button { width: 48px; height: 48px; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; font-size: 1.25rem; cursor: pointer; transition: background-color .2s, color .2s, opacity .2s; }
@@ -218,7 +219,7 @@ h3 { font-size: 1.45rem; }
 .process__steps li:last-child { padding-bottom: 0; }
 
 /* ---------- Testimonials ---------- */
-.words { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.words { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .word { display: flex; flex-direction: column; padding: clamp(24px, 2.6vw, 36px); border-radius: 6px; background: var(--blush); }
 .section--blush .word { background: var(--white); }
 .word img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 12%; border-radius: 4px; }
@@ -319,6 +320,10 @@ h3 { font-size: 1.45rem; }
 .services .reveal:nth-child(4) { transition-delay: .3s; }
 
 /* ---------- Smaller screens ---------- */
+@media (max-width: 1180px) {
+  .words { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 960px) {
   .services, .albums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
