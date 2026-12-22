@@ -34,7 +34,7 @@
     }
   });
 
-  /* ---------- Fade-in and current section ---------- */
+  /* ---------- Fade-in on scroll ---------- */
   const revealItems = document.querySelectorAll('.reveal');
 
   if ('IntersectionObserver' in window) {
@@ -45,127 +45,134 @@
       });
     }, { threshold: 0.12 });
     revealItems.forEach((item) => revealObserver.observe(item));
-
-    // A section is current while it crosses a line 40% of the way down the screen.
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const link = nav.querySelector(`a[href="#${entry.target.id}"]`);
-        if (link) link.classList.toggle('is-active', entry.isIntersecting);
-      });
-    }, { rootMargin: '-40% 0px -60% 0px' });
-    document.querySelectorAll('main section[id]').forEach((section) => sectionObserver.observe(section));
   } else {
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
 
   /* ---------- Weddings rail ---------- */
-  const rail = $('rail');
-  const prev = $('rail-prev');
-  const next = $('rail-next');
+  const setUpRail = () => {
+    const rail = $('rail');
+    const prev = $('rail-prev');
+    const next = $('rail-next');
 
-  const moveRail = (direction) => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    rail.scrollBy({ left: direction * rail.clientWidth * 0.6, behavior: reduced ? 'auto' : 'smooth' });
+    const moveRail = (direction) => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      rail.scrollBy({ left: direction * rail.clientWidth * 0.6, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    const updateRail = () => {
+      prev.disabled = rail.scrollLeft < 5;
+      next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 5;
+    };
+    prev.addEventListener('click', () => moveRail(-1));
+    next.addEventListener('click', () => moveRail(1));
+    rail.addEventListener('scroll', updateRail, { passive: true });
+    window.addEventListener('resize', updateRail);
+    updateRail();
   };
-  const updateRail = () => {
-    prev.disabled = rail.scrollLeft < 5;
-    next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 5;
-  };
-  prev.addEventListener('click', () => moveRail(-1));
-  next.addEventListener('click', () => moveRail(1));
-  rail.addEventListener('scroll', updateRail, { passive: true });
-  window.addEventListener('resize', updateRail);
-  updateRail();
+  if ($('rail')) setUpRail();
 
   /* ---------- Gallery filters and photo viewer ---------- */
-  const filters = $('gallery-filters');
-  const galleryItems = [...$('gallery-list').children];
-  const lightbox = $('lightbox');
-  const lightboxImage = $('lightbox-image');
-  let currentItem = null;
+  const setUpGallery = () => {
+    const filters = $('gallery-filters');
+    const galleryItems = [...$('gallery-list').children];
+    const lightbox = $('lightbox');
+    const lightboxImage = $('lightbox-image');
+    let currentItem = null;
 
-  filters.addEventListener('click', (event) => {
-    const button = event.target.closest('button');
-    if (!button) return;
-    [...filters.children].forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-    const { filter } = button.dataset;
-    galleryItems.forEach((item) => {
-      item.hidden = filter !== 'all' && item.dataset.category !== filter;
+    // The home page shows a few photos without filters.
+    if (filters) filters.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      [...filters.children].forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      const { filter } = button.dataset;
+      galleryItems.forEach((item) => {
+        item.hidden = filter !== 'all' && item.dataset.category !== filter;
+      });
     });
-  });
 
-  const showPhoto = (item) => {
-    currentItem = item;
-    const link = item.querySelector('a');
-    lightboxImage.src = link.href;
-    lightboxImage.alt = item.querySelector('img').alt;
-    $('lightbox-caption').textContent = link.dataset.caption;
-  };
-  // Steps through the photos the current filter shows, wrapping at either end.
-  const stepPhoto = (direction) => {
-    const shown = galleryItems.filter((item) => !item.hidden);
-    showPhoto(shown[(shown.indexOf(currentItem) + direction + shown.length) % shown.length]);
-  };
+    const showPhoto = (item) => {
+      currentItem = item;
+      const link = item.querySelector('a');
+      lightboxImage.src = link.href;
+      lightboxImage.alt = item.querySelector('img').alt;
+      $('lightbox-caption').textContent = link.dataset.caption;
+    };
+    // Steps through the photos the current filter shows, wrapping at either end.
+    const stepPhoto = (direction) => {
+      const shown = galleryItems.filter((item) => !item.hidden);
+      showPhoto(shown[(shown.indexOf(currentItem) + direction + shown.length) % shown.length]);
+    };
 
-  $('gallery-list').addEventListener('click', (event) => {
-    const item = event.target.closest('li');
-    // Without dialog support, the link simply opens the photo.
-    if (!item || !lightbox.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
-    showPhoto(item);
-    lightbox.showModal();
-  });
-  $('lightbox-prev').addEventListener('click', () => stepPhoto(-1));
-  $('lightbox-next').addEventListener('click', () => stepPhoto(1));
-  $('lightbox-close').addEventListener('click', () => lightbox.close());
-  lightbox.addEventListener('click', (event) => {
-    if (event.target === lightbox) lightbox.close();
-  });
-  lightbox.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowLeft') stepPhoto(-1);
-    if (event.key === 'ArrowRight') stepPhoto(1);
-  });
+    $('gallery-list').addEventListener('click', (event) => {
+      const item = event.target.closest('li');
+      // Without dialog support, the link simply opens the photo.
+      if (!item || !lightbox.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      showPhoto(item);
+      lightbox.showModal();
+    });
+    $('lightbox-prev').addEventListener('click', () => stepPhoto(-1));
+    $('lightbox-next').addEventListener('click', () => stepPhoto(1));
+    $('lightbox-close').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') stepPhoto(-1);
+      if (event.key === 'ArrowRight') stepPhoto(1);
+    });
+  };
+  if ($('gallery-list')) setUpGallery();
 
   /* ---------- Enquiry form ---------- */
-  const form = $('enquiry-form');
-  const status = $('form-status');
+  const setUpForm = () => {
+    const form = $('enquiry-form');
+    const status = $('form-status');
 
-  const buildEnquiry = () => {
-    const data = new FormData(form);
-    return [
-      ['Name', 'name'], ['Celebration', 'event'], ['Date', 'date'], ['Venue', 'venue'], ['Details', 'message'],
-    ]
-      .map(([label, key]) => [label, String(data.get(key)).trim()])
-      .filter(([, value]) => value)
-      .map(([label, value]) => `${label}: ${value}`)
-      .join('\n');
+    // Links such as contact.html?event=Wedding choose the celebration in advance.
+    const requested = new URLSearchParams(window.location.search).get('event');
+    const option = [...form.elements.event.options].find((item) => item.value === requested);
+    if (option) option.selected = true;
+
+    const buildEnquiry = () => {
+      const data = new FormData(form);
+      return [
+        ['Name', 'name'], ['Celebration', 'event'], ['Date', 'date'], ['Venue', 'venue'],
+        ['Guests', 'guests'], ['Budget', 'budget'], ['Details', 'message'],
+      ]
+        .map(([label, key]) => [label, String(data.get(key)).trim()])
+        .filter(([, value]) => value)
+        .map(([label, value]) => `${label}: ${value}`)
+        .join('\n');
+    };
+
+    // Offers the chat as a link, so it still works if the browser blocks a new tab.
+    const showChatLink = (text) => {
+      const link = document.createElement('a');
+      link.href = WHATSAPP_LINK;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Open the WhatsApp chat';
+      status.replaceChildren(`${text} `, link);
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const enquiry = buildEnquiry();
+
+      if (WHATSAPP_NUMBER) {
+        window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(enquiry)}`;
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(enquiry);
+        showChatLink('Your details are copied. Paste them into the chat and press send.');
+      } catch {
+        showChatLink('We could not copy your details, so please type them in the chat.');
+      }
+    });
   };
-
-  // Offers the chat as a link, so it still works if the browser blocks a new tab.
-  const showChatLink = (text) => {
-    const link = document.createElement('a');
-    link.href = WHATSAPP_LINK;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.textContent = 'Open the WhatsApp chat';
-    status.replaceChildren(`${text} `, link);
-  };
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const enquiry = buildEnquiry();
-
-    if (WHATSAPP_NUMBER) {
-      window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(enquiry)}`;
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(enquiry);
-      showChatLink('Your details are copied. Paste them into the chat and press send.');
-    } catch {
-      showChatLink('We could not copy your details, so please type them in the chat.');
-    }
-  });
+  if ($('enquiry-form')) setUpForm();
 
   $('year').textContent = new Date().getFullYear();
 })();

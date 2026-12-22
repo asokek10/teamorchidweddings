@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Team Orchid | Wedding Planners in Kerala</title>
   <meta name="description" content="Team Orchid plans and decorates weddings, sangeeth nights and destination celebrations across Kerala. 800+ happy celebrations. Book a free consultation.">
-  <meta name="theme-color" content="#0f1b27">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Team Orchid | Wedding Planners in Kerala">
-  <meta property="og:description" content="Wedding planning and décor across Kerala. Book a free consultation.">
-  <!-- Update these three addresses if the site moves to its own domain -->
+  <meta name="theme-color" content="#3d0a2e">
+  <!-- If the site moves to its own domain, update these addresses on every page and in sitemap.xml and robots.txt -->
   <link rel="canonical" href="https://teamorchidweddings.toasokek.workers.dev/">
   <meta property="og:url" content="https://teamorchidweddings.toasokek.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Team Orchid | Wedding Planners in Kerala">
+  <meta property="og:description" content="Team Orchid plans and decorates weddings, sangeeth nights and destination celebrations across Kerala. 800+ happy celebrations. Book a free consultation.">
   <meta property="og:image" content="https://teamorchidweddings.toasokek.workers.dev/images/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -50,19 +50,18 @@
 
   <header class="site-header" id="site-header">
     <div class="container site-header__inner">
-      <a class="site-header__logo" href="#home" aria-label="Team Orchid, back to top">
+      <a class="site-header__logo" href="index.html" aria-label="Team Orchid home">
         <img src="images/logo-white.png" alt="Team Orchid" width="805" height="257">
       </a>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
         <span></span><span></span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
-        <a href="#services">Services</a>
-        <a href="#weddings">Weddings</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#process">How it works</a>
-        <a href="#words">Kind words</a>
-        <a class="button button--small" href="#contact">Plan your day</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a class="button button--small" href="contact.html#quote">Get a quote</a>
       </nav>
     </div>
   </header>
@@ -74,7 +73,7 @@
         <h1>Your wedding, in full bloom</h1>
         <p>We plan and decorate weddings across Kerala, from the first idea to the last flower.</p>
         <div class="hero__actions">
-          <a class="button" href="#contact">Book a free consultation</a>
+          <a class="button" href="contact.html#quote">Book a free consultation</a>
           <a class="text-link" href="#weddings">See our weddings</a>
         </div>
       </div>
@@ -104,26 +103,26 @@
         <div class="services">
           <article class="service reveal">
             <img src="images/mandap.webp" width="540" height="575" loading="lazy" alt="Couple in garlands before a hand-painted lotus backdrop and brass lamps">
-            <h3>Wedding planning</h3>
+            <h3><a href="services.html#planning">Wedding planning</a></h3>
             <p>One team to coordinate the ceremony, the reception and everyone working on them.</p>
           </article>
           <article class="service reveal">
             <img src="images/table.webp" width="540" height="262" loading="lazy" alt="Long dining table set with candles, gold glassware and flowers">
-            <h3>Décor and florals</h3>
+            <h3><a href="services.html#decor">Décor and florals</a></h3>
             <p>Stages, entry arches, name boards and family dining tables, designed as one look.</p>
           </article>
           <article class="service reveal">
             <img src="images/sangeeth.webp" width="302" height="314" loading="lazy" alt="Friends dancing on a chequered floor under fairy lights">
-            <h3>Sangeeth nights</h3>
+            <h3><a href="services.html#sangeeth">Sangeeth nights</a></h3>
             <p>Lights, a dance floor and a setting that gets both families on their feet.</p>
           </article>
           <article class="service reveal">
             <img src="images/entrance.webp" width="540" height="698" loading="lazy" alt="Couple walking into their reception through flower-framed doors">
-            <h3>Destination weddings</h3>
+            <h3><a href="services.html#destination">Destination weddings</a></h3>
             <p>Getting married in Kerala from somewhere else? We are your team on the ground.</p>
           </article>
         </div>
-        <p class="services__more reveal">We also plan baptisms, birthdays and surprise celebrations.</p>
+        <p class="services__more reveal"><a class="text-link" href="services.html">See everything we do</a></p>
       </div>
     </section>
 
@@ -168,47 +167,25 @@
       <div class="container">
         <div class="section__head section__head--split reveal">
           <div>
-            <h2>Gallery</h2>
+            <h2>From our gallery</h2>
             <p>Stages, halls and happy couples from events we have worked on.</p>
           </div>
-          <div class="filters" id="gallery-filters" role="group" aria-label="Filter photos">
-            <button type="button" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" data-filter="couples" aria-pressed="false">Couples</button>
-            <button type="button" data-filter="decor" aria-pressed="false">Décor</button>
-          </div>
         </div>
-        <!-- To add a photo: put it in images/gallery and copy one <li>. Category is "couples" or "decor". -->
         <ul class="gallery" id="gallery-list">
           <li data-category="decor"><a href="images/gallery/stage-purple.webp" data-caption="Amal &amp; Panchami, Rosa Mystica">
             <img src="images/gallery/stage-purple.webp" width="540" height="337" loading="lazy" alt="Reception stage in purple light, lined with flowers"></a></li>
-          <li data-category="couples"><a href="images/gallery/george-susan.webp" data-caption="George &amp; Susan, Njattumkalayil Hilltop">
-            <img src="images/gallery/george-susan.webp" width="540" height="545" loading="lazy" alt="Couple in cream and gold at a flower-covered table"></a></li>
-          <li data-category="couples"><a href="images/gallery/reception-red.webp" data-caption="Wedding reception, Hilltop Kolenchery">
-            <img src="images/gallery/reception-red.webp" width="540" height="598" loading="lazy" alt="Couple holding hands under red drapes and chandeliers"></a></li>
-          <li data-category="decor"><a href="images/gallery/mandap-gold.webp" data-caption="Stage for Alka &amp; Amjid">
-            <img src="images/gallery/mandap-gold.webp" width="540" height="390" loading="lazy" alt="Gold-lit wedding stage framed with white flowers"></a></li>
-          <li data-category="couples"><a href="images/gallery/maduramvepp.webp" data-caption="Alan’s Maduramvepp">
-            <img src="images/gallery/maduramvepp.webp" width="540" height="618" loading="lazy" alt="Groom walking under a palm umbrella and strings of lights"></a></li>
-          <li data-category="decor"><a href="images/gallery/chandeliers.webp" data-caption="Setting up, before the guests arrive">
-            <img src="images/gallery/chandeliers.webp" width="540" height="410" loading="lazy" alt="Red drapes and chandeliers over an empty hall"></a></li>
           <li data-category="couples"><a href="images/gallery/outdoor-lights.webp" data-caption="An evening wedding">
             <img src="images/gallery/outdoor-lights.webp" width="640" height="750" loading="lazy" alt="Bride with a white bouquet and groom outdoors under hanging lights"></a></li>
+          <li data-category="decor"><a href="images/gallery/chandeliers.webp" data-caption="Setting up, before the guests arrive">
+            <img src="images/gallery/chandeliers.webp" width="540" height="410" loading="lazy" alt="Red drapes and chandeliers over an empty hall"></a></li>
+          <li data-category="decor"><a href="images/gallery/mandap-gold.webp" data-caption="Stage for Alka &amp; Amjid">
+            <img src="images/gallery/mandap-gold.webp" width="540" height="390" loading="lazy" alt="Gold-lit wedding stage framed with white flowers"></a></li>
+          <li data-category="couples"><a href="images/gallery/george-susan.webp" data-caption="George &amp; Susan, Njattumkalayil Hilltop">
+            <img src="images/gallery/george-susan.webp" width="540" height="545" loading="lazy" alt="Couple in cream and gold at a flower-covered table"></a></li>
           <li data-category="decor"><a href="images/gallery/aisle-blue.webp" data-caption="Amal &amp; Panchami, Rosa Mystica">
             <img src="images/gallery/aisle-blue.webp" width="540" height="443" loading="lazy" alt="Flower-lined aisle leading to a stage in blue light"></a></li>
-          <li data-category="couples"><a href="images/gallery/arun-sara.webp" data-caption="Arun &amp; Sara">
-            <img src="images/gallery/arun-sara.webp" width="540" height="605" loading="lazy" alt="Couple seated on a cream sofa surrounded by red roses"></a></li>
-          <li data-category="couples"><a href="images/gallery/church-hall.webp" data-caption="St. George Church Parish Hall, Arakkunnam">
-            <img src="images/gallery/church-hall.webp" width="640" height="536" loading="lazy" alt="Couple in garlands walking in through mist and sparklers"></a></li>
-          <li data-category="decor"><a href="images/gallery/table.webp" data-caption="Family dining, Reccaa Club">
-            <img src="images/gallery/table.webp" width="540" height="262" loading="lazy" alt="Long dining table set with candles, gold glassware and flowers"></a></li>
-          <li data-category="couples"><a href="images/gallery/lakshmi-hari.webp" data-caption="Lakshmi &amp; Hari">
-            <img src="images/gallery/lakshmi-hari.webp" width="540" height="648" loading="lazy" alt="Couple in deep red and black beside a wall of flowers"></a></li>
-          <li data-category="couples"><a href="images/gallery/arun-sara-portrait.webp" data-caption="Dr. Arun &amp; Dr. Sara">
-            <img src="images/gallery/arun-sara-portrait.webp" width="540" height="450" loading="lazy" alt="Bride with white roses leaning on the groom"></a></li>
-          <li data-category="couples"><a href="images/gallery/alan-aditi.webp" data-caption="Alan &amp; Aditi">
-            <img src="images/gallery/alan-aditi.webp" width="540" height="480" loading="lazy" alt="Couple cutting their cake with family beside them"></a></li>
         </ul>
-        <p class="gallery__more"><a class="text-link" href="https://www.instagram.com/teamorchid_thewedding_planners/" target="_blank" rel="noopener">See more on Instagram</a></p>
+        <p class="gallery__more"><a class="text-link" href="portfolio.html#gallery">See the full gallery</a></p>
       </div>
     </section>
 
@@ -245,50 +222,15 @@
       </div>
     </section>
 
-    <!-- Contact -->
-    <section class="section section--plum" id="contact">
-      <div class="container contact">
-        <div class="reveal">
-          <h2>Tell us about your day</h2>
-          <p>The first consultation is free. Send a few details on WhatsApp and we will take it from there.</p>
-          <ul class="contact__links">
-            <li><a class="text-link" href="tel:+919847431356">Call +91 98474 31356</a></li>
-            <li><a class="text-link" href="https://wa.me/message/AGLQ6L5I7UDQE1" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
-            <li><a class="text-link" href="https://www.instagram.com/teamorchid_thewedding_planners/" target="_blank" rel="noopener">Message us on Instagram</a></li>
-            <li><a class="text-link" href="https://www.facebook.com/teamorchidtheweddingplanners/" target="_blank" rel="noopener">Find us on Facebook</a></li>
-          </ul>
+    <!-- Closing call to action -->
+    <section class="section section--plum cta">
+      <div class="container reveal">
+        <h2>Have a date in mind?</h2>
+        <p>Tell us what you are planning. The first consultation is free.</p>
+        <div class="cta__actions">
+          <a class="button" href="contact.html">Get a quote</a>
+          <a class="text-link" href="tel:+919847431356">Call +91 98474 31356</a>
         </div>
-        <form class="form reveal" id="enquiry-form">
-          <div class="form__field">
-            <label for="name">Your name</label>
-            <input id="name" name="name" autocomplete="name" required>
-          </div>
-          <div class="form__field">
-            <label for="event">Celebration</label>
-            <select id="event" name="event">
-              <option>Wedding</option>
-              <option>Destination wedding</option>
-              <option>Sangeeth night</option>
-              <option>Décor only</option>
-              <option>Baptism</option>
-              <option>Something else</option>
-            </select>
-          </div>
-          <div class="form__field">
-            <label for="date">Date, if you know it</label>
-            <input id="date" name="date" type="date">
-          </div>
-          <div class="form__field">
-            <label for="venue">Venue or town</label>
-            <input id="venue" name="venue">
-          </div>
-          <div class="form__field form__field--wide">
-            <label for="message">What are you picturing?</label>
-            <textarea id="message" name="message" rows="4"></textarea>
-          </div>
-          <button class="button" type="submit">Continue on WhatsApp</button>
-          <p class="form__status" id="form-status" role="status"></p>
-        </form>
       </div>
     </section>
   </main>
@@ -297,6 +239,12 @@
     <div class="container site-footer__inner">
       <img src="images/logo-white.png" alt="Team Orchid" width="805" height="257" loading="lazy">
       <p>Events and wedding planners<br>Kochi, Kerala</p>
+      <nav aria-label="Pages">
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
       <nav aria-label="Contact and social">
         <a href="https://www.instagram.com/teamorchid_thewedding_planners/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.facebook.com/teamorchidtheweddingplanners/" target="_blank" rel="noopener">Facebook</a>
