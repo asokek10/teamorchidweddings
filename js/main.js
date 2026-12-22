@@ -49,6 +49,57 @@
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
 
+  /* ---------- Home page slideshow ---------- */
+  const setUpSlides = () => {
+    const SECONDS_PER_SLIDE = 6;
+    const slides = [...$('hero-slides').children];
+    const dots = $('hero-dots');
+    const pause = $('hero-pause');
+    const eventLink = $('hero-event');
+    let current = 0;
+    let timer = null;
+    let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const showSlide = (index) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === current);
+        slide.setAttribute('aria-hidden', String(i !== current));
+        dots.children[i].toggleAttribute('aria-current', i === current);
+      });
+      eventLink.textContent = slides[current].dataset.name;
+      eventLink.href = slides[current].dataset.href;
+    };
+    const restart = () => {
+      clearInterval(timer);
+      if (!paused && !document.hidden) timer = setInterval(() => showSlide(current + 1), SECONDS_PER_SLIDE * 1000);
+    };
+    const setPaused = (value) => {
+      paused = value;
+      pause.classList.toggle('is-paused', paused);
+      pause.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      restart();
+    };
+
+    slides.forEach((slide, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Photo ${i + 1} of ${slides.length}`);
+      dot.addEventListener('click', () => {
+        showSlide(i);
+        restart();
+      });
+      dots.append(dot);
+    });
+    pause.addEventListener('click', () => setPaused(!paused));
+    document.addEventListener('visibilitychange', restart);
+
+    showSlide(0);
+    setPaused(paused);
+    $('hero-controls').hidden = false;
+  };
+  if ($('hero-slides')) setUpSlides();
+
   /* ---------- Weddings rail ---------- */
   const setUpRail = () => {
     const rail = $('rail');

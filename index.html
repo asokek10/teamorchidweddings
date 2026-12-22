@@ -77,17 +77,37 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero" id="home">
-      <picture>
-        <source media="(max-width: 700px)" srcset="images/hero-tall.webp" width="1030" height="1665">
-        <img class="hero__photo" src="images/hero-wide.webp" width="2400" height="1238" fetchpriority="high"
-             alt="Alka and Amjid laughing hand in hand between white lilies and sparklers on their wedding day">
-      </picture>
+      <!-- Slides. js/main.js changes them; without it, the first photo simply stays. -->
+      <div class="hero__slides" id="hero-slides">
+        <picture class="hero__slide is-active" data-name="Alka &amp; Amjid" data-href="wedding-alka-amjid.html">
+          <source media="(max-width: 700px)" srcset="images/hero-tall.webp" width="1030" height="1665">
+          <img class="hero__photo" src="images/hero-wide.webp" width="2400" height="1238" fetchpriority="high"
+               alt="Alka and Amjid laughing hand in hand between white lilies and sparklers on their wedding day">
+        </picture>
+        <picture class="hero__slide" data-name="Akshay &amp; Anakha" data-href="wedding-akshay-anakha.html" aria-hidden="true">
+          <source media="(max-width: 700px)" srcset="images/hero/akshay-anakha-entrance-tall.webp" width="1000" height="1515">
+          <img class="hero__photo" src="images/hero/akshay-anakha-entrance-wide.webp" width="1432" height="955" fetchpriority="low" decoding="async" alt="Flower ring and lights around the entrance at dusk">
+        </picture>
+        <picture class="hero__slide" data-name="Adarsh &amp; Sruthy" data-href="engagement-adarsh-sruthy.html" aria-hidden="true">
+          <source media="(max-width: 700px)" srcset="images/hero/adarsh-sruthy-tall.webp" width="583" height="884">
+          <img class="hero__photo" src="images/hero/adarsh-sruthy-wide.webp" width="1432" height="884" fetchpriority="low" decoding="async" alt="Sruthy leaning on Adarsh, seen through green leaves">
+        </picture>
+        <picture class="hero__slide" data-name="Akshay &amp; Anakha" data-href="wedding-akshay-anakha.html" aria-hidden="true">
+          <source media="(max-width: 700px)" srcset="images/hero/akshay-anakha-stage-tall.webp" width="622" height="943">
+          <img class="hero__photo" src="images/hero/akshay-anakha-stage-wide.webp" width="1432" height="943" fetchpriority="low" decoding="async" alt="White aisle lined with orange and red flowers leading to the stage">
+        </picture>
+      </div>
       <div class="container hero__text">
         <h1>Your wedding, in full bloom</h1>
         <p>We plan and decorate weddings across Kerala, from the first idea to the last flower.</p>
         <div class="hero__actions">
           <a class="button" href="contact.html#quote">Book a free consultation</a>
           <a class="button button--ghost" href="#albums">See our weddings</a>
+        </div>
+        <div class="hero__controls" id="hero-controls" hidden>
+          <button class="hero__pause" id="hero-pause" type="button" aria-label="Pause slideshow"></button>
+          <div class="hero__dots" id="hero-dots"></div>
+          <a id="hero-event" href="wedding-alka-amjid.html">Alka &amp; Amjid</a>
         </div>
       </div>
     </section>
