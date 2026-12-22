@@ -224,9 +224,9 @@ h3 { font-size: 1.45rem; }
 .section--blush .word { background: var(--white); }
 .word img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 12%; border-radius: 4px; }
 .word blockquote, .word p { margin-block: 24px; font: 400 1.3rem/1.4 var(--display); color: var(--plum); }
-.word figcaption { margin-top: auto; color: var(--ink-soft); }
+.word figcaption { margin-bottom: 8px; color: var(--ink-soft); }
 .word figcaption strong { display: block; color: var(--ink); }
-.word .text-link { align-self: flex-start; margin-top: 8px; }
+.word .text-link { align-self: flex-start; margin-top: auto; }
 
 /* ---------- Contact ---------- */
 .contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px 7%; align-items: start; }
