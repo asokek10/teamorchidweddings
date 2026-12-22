@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Single orchid bloom, simplified from the Team Orchid logo -->
+  <rect width="64" height="64" rx="14" fill="#5c1145"/>
+  <g fill="#fbd5dd">
+    <path d="M32 33C22 25 23 10 32 5c9 5 10 20 0 28z"/>
+    <path d="M32 33C22 25 23 10 32 5c9 5 10 20 0 28z" transform="rotate(133 32 33)"/>
+    <path d="M32 33C22 25 23 10 32 5c9 5 10 20 0 28z" transform="rotate(-133 32 33)"/>
+  </g>
+  <g fill="#fff">
+    <path d="M32 34C25 16 9 13 5 23c-4 11 11 20 27 11z"/>
+    <path d="M32 34c7-18 23-21 27-11 4 11-11 20-27 11z"/>
+  </g>
+  <path d="M32 31c7 0 10 6 7 11-2 4-5 5-7 9-2-4-5-5-7-9-3-5 0-11 7-11z" fill="#d42a6b"/>
+</svg>
