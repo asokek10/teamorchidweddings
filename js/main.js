@@ -1,0 +1,171 @@
+(() => {
+  'use strict';
+
+  /* ---------- Settings ---------- */
+  // Add the business number (country code first, digits only, e.g. '91XXXXXXXXXX')
+  // and enquiries will open in WhatsApp already filled in. While it is empty, the
+  // enquiry is copied for the visitor to paste into the chat.
+  const WHATSAPP_NUMBER = '';
+  const WHATSAPP_LINK = 'https://wa.me/message/AGLQ6L5I7UDQE1';
+
+  const $ = (id) => document.getElementById(id);
+
+  /* ---------- Header and mobile menu ---------- */
+  const header = $('site-header');
+  const nav = $('site-nav');
+  const toggle = $('nav-toggle');
+
+  const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+
+  const setMenu = (open) => {
+    header.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  toggle.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));
+  nav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && header.classList.contains('is-open')) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+
+  /* ---------- Fade-in and current section ---------- */
+  const revealItems = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((item) => revealObserver.observe(item));
+
+    // A section is current while it crosses a line 40% of the way down the screen.
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const link = nav.querySelector(`a[href="#${entry.target.id}"]`);
+        if (link) link.classList.toggle('is-active', entry.isIntersecting);
+      });
+    }, { rootMargin: '-40% 0px -60% 0px' });
+    document.querySelectorAll('main section[id]').forEach((section) => sectionObserver.observe(section));
+  } else {
+    revealItems.forEach((item) => item.classList.add('is-visible'));
+  }
+
+  /* ---------- Weddings rail ---------- */
+  const rail = $('rail');
+  const prev = $('rail-prev');
+  const next = $('rail-next');
+
+  const moveRail = (direction) => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    rail.scrollBy({ left: direction * rail.clientWidth * 0.6, behavior: reduced ? 'auto' : 'smooth' });
+  };
+  const updateRail = () => {
+    prev.disabled = rail.scrollLeft < 5;
+    next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 5;
+  };
+  prev.addEventListener('click', () => moveRail(-1));
+  next.addEventListener('click', () => moveRail(1));
+  rail.addEventListener('scroll', updateRail, { passive: true });
+  window.addEventListener('resize', updateRail);
+  updateRail();
+
+  /* ---------- Gallery filters and photo viewer ---------- */
+  const filters = $('gallery-filters');
+  const galleryItems = [...$('gallery-list').children];
+  const lightbox = $('lightbox');
+  const lightboxImage = $('lightbox-image');
+  let currentItem = null;
+
+  filters.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    [...filters.children].forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    const { filter } = button.dataset;
+    galleryItems.forEach((item) => {
+      item.hidden = filter !== 'all' && item.dataset.category !== filter;
+    });
+  });
+
+  const showPhoto = (item) => {
+    currentItem = item;
+    const link = item.querySelector('a');
+    lightboxImage.src = link.href;
+    lightboxImage.alt = item.querySelector('img').alt;
+    $('lightbox-caption').textContent = link.dataset.caption;
+  };
+  // Steps through the photos the current filter shows, wrapping at either end.
+  const stepPhoto = (direction) => {
+    const shown = galleryItems.filter((item) => !item.hidden);
+    showPhoto(shown[(shown.indexOf(currentItem) + direction + shown.length) % shown.length]);
+  };
+
+  $('gallery-list').addEventListener('click', (event) => {
+    const item = event.target.closest('li');
+    // Without dialog support, the link simply opens the photo.
+    if (!item || !lightbox.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    showPhoto(item);
+    lightbox.showModal();
+  });
+  $('lightbox-prev').addEventListener('click', () => stepPhoto(-1));
+  $('lightbox-next').addEventListener('click', () => stepPhoto(1));
+  $('lightbox-close').addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+  lightbox.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') stepPhoto(-1);
+    if (event.key === 'ArrowRight') stepPhoto(1);
+  });
+
+  /* ---------- Enquiry form ---------- */
+  const form = $('enquiry-form');
+  const status = $('form-status');
+
+  const buildEnquiry = () => {
+    const data = new FormData(form);
+    return [
+      ['Name', 'name'], ['Celebration', 'event'], ['Date', 'date'], ['Venue', 'venue'], ['Details', 'message'],
+    ]
+      .map(([label, key]) => [label, String(data.get(key)).trim()])
+      .filter(([, value]) => value)
+      .map(([label, value]) => `${label}: ${value}`)
+      .join('\n');
+  };
+
+  // Offers the chat as a link, so it still works if the browser blocks a new tab.
+  const showChatLink = (text) => {
+    const link = document.createElement('a');
+    link.href = WHATSAPP_LINK;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Open the WhatsApp chat';
+    status.replaceChildren(`${text} `, link);
+  };
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const enquiry = buildEnquiry();
+
+    if (WHATSAPP_NUMBER) {
+      window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(enquiry)}`;
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(enquiry);
+      showChatLink('Your details are copied. Paste them into the chat and press send.');
+    } catch {
+      showChatLink('We could not copy your details, so please type them in the chat.');
+    }
+  });
+
+  $('year').textContent = new Date().getFullYear();
+})();
