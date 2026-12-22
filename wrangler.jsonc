@@ -1,0 +1,7 @@
+{
+  // Cloudflare Workers: serves this folder as a static site.
+  // "name" must match the project name in the Cloudflare dashboard.
+  "name": "teamorchidweddings",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}
